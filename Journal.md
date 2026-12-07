@@ -317,3 +317,208 @@ Each variant has its own identical two-minute form, so results can be compared s
 | Merged personas into one tester persona    | Matches the unified account: the same person discovers shows and plays them.                                                                                             |
 | A/B tested the tip action                  | Tipping is the money-making feature, and earning from their art is what draws many artists to the app. The layout decision will be backed by data instead of assumption. |
 
+## Final Build
+ 
+> Four prototypes were created in 12 weeks, from a wireframe to a complete, industry-ready prototype. This final journal entry traces each change back to specific peer review. The biggest pivots were merging the audience and performer into one account, and turning a map radius nobody noticed into pulsing crowd rings.
+> 
+ 
+### Strategic Foundations
+ 
+#### Product Hypothesis
+ 
+> **Corner Set: a sandbox toolbox to discover live music and  perform it.** I believe that allowing users to consult a map or browse artists they might enjoy, perform themselves, message artists or friends, and interact with their network will connect local musicians and spectators more effectively than social media or event listings.
+> 
+ 
+**Where it stands after testing:** my original hypothesis that the app should accommodate two users (Sprint 1–2) was proven wrong. 4 of 12 Sprint 2 testers named the audience/performer split as the hardest part to navigate. The one-account version tested better: 1 of 8 Sprint 3 testers raised it, and that tester asked for a mode indicator rather than reporting the navigation being difficult. At the final showcase, panelists noted that the musician community came through in the concept, and that it reads as anti-social media, a direction they encouraged me to push further.
+ 
+#### Design Pillars
+ 
+| Pillar | Principle | Where it shows in the final build |
+| --- | --- | --- |
+| **Social** | Help artists grow audiences, collaborators and income. | Tipping, following, messaging artists, sharing a live set |
+| **Discovery** | Spectators find music they love and artists get found. | Live Now, Nearby / For You, the crowd map, genre filters |
+| **Fun** | Live music is entertainment; the interface shouldn't feel like a spreadsheet. | Pulsing crowd rings, the night map while performing, the live badge |
+ 
+#### User Persona
+ 
+<img width="1072" height="597" alt="image" src="https://github.com/user-attachments/assets/769a7697-6046-46b8-bcab-201e57a75e23" />
+ 
+**Tristan, 24, Montréal.** Street guitarist and regular show-goer. Tristan replaces the separate musician (Sprint 1) and spectator (Sprint 2) personas, because research about the community and testing showed the same person could easily move between both roles.
+ 
+|  |  |
+| --- | --- |
+| **Goals** | Find a good set nearby tonight, support artists he likes, grow his own local following when he plays |
+| **Behaviours** | Goes out on short notice; follows artists rather than venues; finds shows through friends and Instagram, and misses many of them |
+| **Frustrations** | Small artists' posts get buried; wanting to network with the local music community but struggling to make connections |
+| **Context of use** | Phone in one hand, outdoors, often at night or in a loud room. Sometimes will be browsing in advance to find artists of interest. |
+| **Design impact** | Thumb-reach bottom nav; high-contrast ink text; a night map for performing |
+ 
+---
+ 
+### Feature Evolution
+ 
+#### Feature List
+ 
+| Feature | Introduced | Final status | Why |
+| --- | --- | --- | --- |
+| Map with proximity radius | Sprint 1 | **Redesigned** as pulsing crowd rings on a Map Maker map (day/night) | The radius wasn't recognized (Review 2, map clarity 3.7/5) |
+| Timer with +15 extension | Sprint 1 | Kept | Easiest part of Review 1 |
+| Tip jar | Sprint 1 | Kept; audience tipping A/B tested | Core income feature for artists |
+| Live Now / Browse (Nearby, For You) | Sprint 1–2 | Kept | Easiest parts of Reviews 1 and 2 |
+| Attending show page | Sprint 2 | Kept | Attending, tipping and following were easiest in Review 2 |
+| Artist profile with Live button | Sprint 2 | Kept | Seemingly no issue from testers |
+| Spectator profile (attended, following) | Sprint 2 | **Unified** into one profile with a performer mode | Matches the one-account pivot |
+| Duration picker | Sprint 2 | Kept, placed before going live | Review 1 testers didn't see the duration options |
+| Connection interrupted state | Sprint 2 | Kept | Context of use: data can drop mid-set |
+| Set statistics | Sprint 2 | Kept | Seemingly no issue from testers |
+| Performer unlock sheet | Sprint 3 | **New** | Replaces the role choice at launch |
+| Pulsing crowd pins | Sprint 3 | **New** | Makes crowd size visible at a glance |
+| Genre filters + empty state | Final | **New** | Filter tags respond; "No R&B sets nearby" shows the empty state |
+| Perform tab + live badge | Final | **New** | Sprint 3 tester asked for "a clear indication… if you're in audience or performer" |
+| Messaging + sharing a set | Final | **New** | Completes the Social pillar; invite friends without leaving for Instagram |
+| Loading states | Final | **New** | Skeleton on first Home load; "Going live…" before a set starts |
+| ~~"Choose your profile" screen~~ | Sprint 2 | **Cut** (Sprint 3) | The audience/performer fork confused testers |
+| ~~Separate performer Discover screen~~ | Sprint 2 | **Cut** (Sprint 3) | Redundant once there is one account |
+ 
+#### User Flows
+ 
+<img width="917" height="791" alt="image" src="https://github.com/user-attachments/assets/2e3c87f2-25c9-4bcb-93ba-388ea34130a6" />
+ 
+ 
+ 
+1. **Find and attend a show:** Home → Live Now card or map pin → artist preview → "I am attending" → attending page
+2. **Support an artist:** Attending page → Tip → amount → confirm → "Tip sent"
+3. **Go live:** Perform tab → unlock performer mode → set duration → Going live… → live set → +15 / end set → set statistics
+4. **Message an artist:** Home → artist profile → Message → type → sent
+ 
+#### Wireframes & Mockups
+ 
+<img width="1148" height="343" alt="image" src="https://github.com/user-attachments/assets/8828dfaf-ee50-4345-b795-c64114da6c22" />
+<img width="1106" height="455" alt="image" src="https://github.com/user-attachments/assets/402218ce-6c10-43f3-86bd-60a6db6ebbd6" />
+<img width="1152" height="352" alt="image" src="https://github.com/user-attachments/assets/600fcaeb-ffb7-4cab-8892-38d6c395fca0" />
+<img width="1037" height="438" alt="image" src="https://github.com/user-attachments/assets/39667379-2209-4963-9c8e-b0e8a1604bbc" />
+ 
+---
+ 
+### Design System & Components
+ 
+#### Colour Palette
+ 
+| Role | Hex | Use |
+| --- | --- | --- |
+| Background (cream) | `#FFF5EE` | Screens, cards |
+| Text (ink) | `#171713` | All body text and icons |
+| Primary (orange) | `#E66338` | Main actions, live pins, live badge |
+| Secondary (teal) | `#A5D5CF` | Highlights, active tab, info cards |
+| Muted | `#625B52` | Secondary labels on cream only |
+| Destructive (pink) | `#F48D80` | Quit, End |
+ 
+**WCAG contrast (AA: 4.5:1 for small text, 3:1 for large):**
+ 
+| Text on background | Ratio | Result |
+| --- | --- | --- |
+| Ink on cream | 16.9:1 | Pass |
+| Ink on teal | 11.2:1 | Pass |
+| Ink on pink | 7.7:1 | Pass |
+| Muted on cream | 6.2:1 | Pass |
+| Ink on orange | 5.3:1 | Pass |
+| Muted on teal | 4.2:1 | Fails for small text, so labels on teal use ink |
+| Cream on orange | 3.2:1 | Large text only, so the "12 min left" tags switched to ink |
+ 
+#### Typography Scale (Jost)
+ 
+| Level | Weight | Size / line height | Example |
+| --- | --- | --- | --- |
+| H1 | ExtraBold | 40 / 48 | Artist name |
+| H2 | ExtraBold | 24 / 28 | Screen titles, "Live Now" |
+| H3 | SemiBold | 18 / 22 | Card and empty-state titles |
+| Body large | Medium | 20 / 24 | Instruction text |
+| Body | Medium | 15 / 20 | Descriptions |
+| Label | SemiBold | 16 / 20 | Buttons, chips |
+| Caption | SemiBold | 12 / 16 | Stats, timestamps |
+| Nav label | SemiBold | 10 / 14 | Bottom navigation |
+ 
+#### Modular Elements
+ 
+| Component | Variants | States |
+| --- | --- | --- |
+| `cornerset / action` (button) | Primary, Secondary, Destructive | Default, Pressed (on hover), Disabled |
+| Bottom nav tab | Discover, Perform, Map, Profile | Default, Active (teal) |
+| Input field (message) |  | Empty, Sent; Send button disabled until typed |
+| Genre chip / filter tag |  | Unselected, Selected (teal + ink border) |
+| Tip amount | $1, $5, $10, Other | Unselected, Selected |
+| Modal container | Unlock sheet, Tip, End set, Live radius, Tip jar, Share | Open / closed; close control with hover |
+| Status badges | Live badge, "Performer mode" tag, "12 min left" tag | Live badge visible only during a set |
+| `cornerset / map pin` | Crowd: small, medium, large | Pulse 1 ↔ 2 loop (0.9 s, smart animate) |
+| `cornerset / map canvas` | Day, Night |  |
+| Feedback states | Loading skeleton, empty-state card |  |
+ 
+---
+ 
+### Testing & Results
+ 
+#### Prototype History
+ 
+| # | Prototype | Goal | Review task |
+| --- | --- | --- | --- |
+| 1 | Wireframe (Sprint 1) | Test whether a musician can start and end a live set | Start and end a live set |
+| 2 | Styled mockup (Sprint 2) | Test discovery with colour hierarchy and a map placeholder | Find a concert and attend it |
+| 3 | Production prototype, A/B (Sprint 3) | Test the one-account model, the crowd map, and which tip layout is easier to find | 5 tasks across both roles |
+| 4 | Showcase build (Final) | Fix Sprint 3 friction and meet production standards: no dead clicks, full states, WCAG. Also add a task screen that tests the messaging feature because the past sprint missed it. | Presented to a panel (6 self-guided tasks built in) |
+ 
+#### Data Collection Frameworks
+ 
+- **Sprint 1 form:** [Usability test form](https://forms.gle/xwGSHPtBRyLyy4cm6)
+- **Sprint 2 form:** [Usability test form](https://forms.gle/MuxyuecvLv9muTb38)
+- **Sprint 3 form:** [Usability test form](https://docs.google.com/forms/d/e/1FAIpQLSdxILp7vNYi9VyB1g2xR1podb2ayd8pmKFI_hoFNGJHL3hMdg/viewform?usp=header)
+- **Final showcase:** no user testing; the build was presented to a panel, whose feedback is below.
+- **Testing script:** A welcome screen states the persona and tasks, an instruction screen opens each task, and the next task appears once the previous one is done.
+    1. Find a live show and attend it
+    2. Tip the artist $5
+    3. Save the set, then find your attended shows
+    4. Message Michael *(added for the final build)*
+    5. Go live and extend your set
+    6. Check your tips, end your set, review stats
+ 
+#### Raw Usability Metrics
+ 
+| Metric | Sprint 1 | Sprint 2 | Sprint 3 |
+| --- | --- | --- | --- |
+| Testers | 10 | 12 | 8 |
+| Tasks | 1 | 1 | 5 |
+| Completed | 90% | 100% | 100% |
+| Completed easily | — | 92% | 75% |
+| Took about 1 minute or less | ~1 min | 92% | 100% |
+| Relied on hotspot hints 5+ times | — | 25% | 0% |
+| Named the role split hardest | — | 33% | 13% (1 of 8) |
+| Tip ease (1–5) | — | — | 3.9 |
+ 
+**Sprint 3 task ease, all 8 testers (1–5):** find a show 4.25 · tip 3.9 · save and find attended shows 3.0 · go live 3.6 · end set and stats 3.6.
+ 
+**Friction points**
+ 
+- **Sprint 1:** 1 of 10 didn't find the start button; location settings were the least clear (3.4/5).
+- **Sprint 2:** the role switch (3 testers) and the unlabeled map radius were hardest.
+- **Sprint 3:** every tester finished, but 2 of 8 found the tasks difficult. Saving and revisiting scored lowest (3.0/5): nobody rated it 4, and Save was a pale, easy-to-miss button.
+ 
+#### Evidence-Driven Iteration
+ 
+| Testing failure | Evidence | Revision in the final build |
+| --- | --- | --- |
+| Testers lost track of which mode they were in | Performer tasks 3.6/5; "a clear indication… if you're in audience or performer" | Perform tab in the nav on every screen; orange live badge during a set |
+| Tip button didn't stand out | Tip task 3.9/5; "the button didn't stand out at all!" | Full-width orange Tip button on the attending page |
+| The map radius wasn't recognized | Review 2: map clarity 3.7/5; 3 of 12 found the map hardest | Pulsing rings sized by crowd; nobody mentioned the map in Sprint 3 |
+| Testers depended on prototype hints | 25% used hints 5+ times in Sprint 2 | Every element wired, with no dead ends: 0% in Sprint 3 |
+ 
+#### Panel Feedback (Final Showcase)
+ 
+The final build wasn't tested with users. It was presented in front of a panel instead.
+ 
+| Feedback | What it confirms or opens up |
+| --- | --- |
+| The user experience felt thoughtful | The Sprint 3 fixes (one account, Perform tab, wired flows) read as intentional |
+| The musician community and user were reflected on | Merging the personas into Tristan kept the musician's needs at the centre |
+| The concept feels anti-social media, and could push that further | A clear next direction: lean into what Corner Set does that feeds and algorithms don't, such as in-person discovery and direct support for artists |
+ 
+**Could be explored:** Save visibility on the attending page (3.0/5), and pushing the anti-social-media angle further.
+ 
